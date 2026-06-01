@@ -101,6 +101,8 @@ def api_register():
 
     if not username or not email or not password:
         return jsonify({'error': 'All fields are required'}), 400
+    if '@' not in email or '.' not in email.split('@')[-1]:
+        return jsonify({'error': 'Please enter a valid email address'}), 400
     if len(password) < 6:
         return jsonify({'error': 'Password must be at least 6 characters'}), 400
     if User.query.filter_by(username=username).first():
